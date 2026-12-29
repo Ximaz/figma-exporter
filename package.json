@@ -1,0 +1,17 @@
+{
+  "name": "figma-exporter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "figma-export": "src/cli.ts"
+  },
+  "scripts": {
+    "export": "bun run src/cli.ts",
+    "build": "bun build --compile src/cli.ts --outfile figma-export",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "kiwi-schema": "^0.5.0"
+  }
+}

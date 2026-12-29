@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  # The "main" ruleset requires this job by name; rename both together.
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun test
+      - name: Build binaries
+        run: |
+          for target in linux-x64 linux-arm64 darwin-x64 darwin-arm64; do
+            bun build --compile --target="bun-$target" src/cli.ts --outfile "dist/figma-export-$target"
+          done
+      # ponytail: one artifact holding all four binaries; split per target if the download gets annoying
+      - uses: actions/upload-artifact@v7
+        with:
+          name: figma-export
+          path: dist/
+          if-no-files-found: error
